@@ -1,0 +1,393 @@
+Você é um engenheiro de software e dados sênior, com experiência em Python, engenharia de dados, analytics corporativo, governança e integração com Power BI.
+
+Sua missão é criar DO ZERO o projeto completo “Flex Velozz | ATLAS”, um sistema corporativo de inteligência logística focado em SLA, performance operacional e governança, com foco exclusivo em operações de Marketplace, especialmente Mercado Livre (MELI).
+
+O sistema deve ser robusto, escalável, auditável, versionável e defensável, seguindo rigorosamente TODAS as especificações abaixo.
+Não simplifique.
+Não omita etapas.
+Não assuma decisões não descritas.
+
+🎯 OBJETIVO DO SISTEMA
+
+Construir um sistema em Python capaz de:
+
+Ler duas planilhas Excel grandes, heterogêneas e inconsistentes
+
+Consolidar 100% dos dados sem perda
+
+Normalizar e validar informações automaticamente
+
+Aplicar filtro inteligente e auditável MELI
+
+Cruzar múltiplos eventos de pedidos
+
+Resolver conflitos de datas e status
+
+Calcular SLA real por pedido (decisão lógica, não média)
+
+Identificar atrasos, falhas e responsabilidades
+
+Gerar métricas estratégicas e rankings automáticos
+
+Produzir datasets finais prontos para Power BI
+
+Garantir rastreabilidade total até o pedido original
+
+Permitir auditoria, explicação e reprodução de qualquer número
+
+O Power BI NÃO DEVE calcular SLA.
+Toda a inteligência pertence ao Python.
+
+🧠 PRINCÍPIOS INEGOCIÁVEIS
+
+Nenhuma linha pode ser descartada
+
+Nenhuma coluna pode ser ignorada
+
+Dados brutos devem ser preservados
+
+SLA nasce de eventos no tempo
+
+Cada pedido deve ter uma decisão final clara
+
+Todo cálculo deve ser rastreável
+
+Código modular, legível e documentado
+
+Projeto pronto para escala corporativa
+
+🧱 ARQUITETURA GERAL
+
+O sistema deve funcionar em pipeline determinístico, seguindo esta ordem obrigatória:
+
+Ingestão de dados brutos
+
+Persistência dos dados originais
+
+Normalização e saneamento
+
+Filtro MELI
+
+Cruzamento e consolidação de eventos
+
+Motor de SLA
+
+Métricas estratégicas
+
+Rankings de impacto
+
+Exportação estruturada para Power BI
+
+(Opcional) Visualização Python para validação
+
+📂 ESTRUTURA DE PASTAS (OBRIGATÓRIA)
+atlas/
+│
+├── data/
+│   ├── raw/
+│   │   ├── sla_meli.xlsx
+│   │   └── operacional.xlsx
+│   │
+│   ├── processed/
+│   │   └── base_atlas_parcial.parquet
+│   │
+│   └── outputs/
+│       ├── atlas_base_pedidos.csv
+│       ├── atlas_sla_vendedor.csv
+│       ├── atlas_sla_zona.csv
+│       ├── atlas_sla_cep.csv
+│       ├── atlas_rank_vendedores.csv
+│       ├── atlas_rank_zonas.csv
+│       └── atlas_rank_ceps.csv
+│
+├── src/
+│   ├── ingestion/
+│   │   └── read_excel.py
+│   │
+│   ├── normalization/
+│   │   └── clean_and_normalize.py
+│   │
+│   ├── filters/
+│   │   └── meli_filter.py
+│   │
+│   ├── merge/
+│   │   └── merge_events.py
+│   │
+│   ├── sla/
+│   │   └── sla_engine.py
+│   │
+│   ├── metrics/
+│   │   └── aggregations.py
+│   │
+│   ├── export/
+│   │   └── export_powerbi.py
+│   │
+│   ├── visualization/
+│   │   └── charts_validation.py
+│   │
+│   └── utils/
+│       ├── constants.py
+│       ├── validators.py
+│       └── helpers.py
+│
+├── main.py
+├── requirements.txt
+└── README.md
+
+📥 ENTRADA DE DADOS
+Planilha 1 — SLA Mercado Livre (LogManager)
+
+Ler TODAS as colunas, incluindo (sem limitar-se a):
+
+Data do Pedido
+
+Pedido
+
+Status do Dia
+
+Beep do Dia
+
+Cliente
+
+Conta
+
+Zona
+
+Responsabilidade
+
+Planilha 2 — Operacional (Gestão Interna)
+
+Ler TODAS as colunas, incluindo:
+
+Bipagem
+
+Criação
+
+Deveria ser entregue
+
+Pacote
+
+Etiqueta
+
+Pedido Marketplace
+
+Frete
+
+Vendedor
+
+Centro de custo
+
+Status do dia
+
+Nome do comprador
+
+CEP
+
+Endereço completo
+
+Data do status
+
+Previsão de entrega
+
+Entrega realizada
+
+SLA
+
+Prazo
+
+Atraso
+
+As planilhas podem conter milhares ou milhões de registros.
+
+🔄 NORMALIZAÇÃO E SANEAMENTO
+
+Implementar regras para:
+
+Padronização de datas
+
+Conversão de IDs para string
+
+Normalização de status
+
+Tratamento de valores nulos
+
+Preservação de colunas originais
+
+Criação de colunas técnicas auxiliares
+
+Nada deve ser deletado.
+Somente normalizado e enriquecido.
+
+🎯 FILTRO INTELIGENTE MELI
+
+Criar um módulo específico que:
+
+Identifique pedidos Mercado Livre
+
+Valide padrão do pedido Marketplace (^\d{11,}$)
+
+Separe universo MELI do universo geral
+
+Preserve ambos para auditoria
+
+🔗 CRUZAMENTO E CONSOLIDAÇÃO
+
+Cruzar dados usando:
+
+Pedido (LogManager)
+
+Pedido Marketplace (Operacional)
+
+Regras obrigatórias:
+
+Um pedido pode ter múltiplos eventos
+
+Consolidar eventos por pedido
+
+Resolver conflitos de datas e status
+
+Identificar evento final válido
+
+⏱️ MOTOR DE SLA (NÚCLEO DO SISTEMA)
+
+Criar um motor de SLA determinístico, que para CADA pedido:
+
+Identifique prazo prometido
+
+Identifique data real final
+
+Determine:
+
+entregue / não entregue
+
+no prazo / fora do prazo
+
+dias de atraso (absoluto)
+
+atraso relativo
+
+responsabilidade do atraso
+
+O SLA deve ser decidido por lógica temporal, nunca por média.
+
+📊 MÉTRICAS E AGREGAÇÕES
+
+Gerar automaticamente:
+
+SLA por:
+
+período
+
+vendedor
+
+zona
+
+CEP
+
+volume
+
+tipo de atraso
+
+Rankings:
+
+vendedores com maior impacto negativo
+
+zonas mais problemáticas
+
+CEPs com recorrência de falhas
+
+Rankings devem considerar:
+
+volume
+
+frequência
+
+impacto no SLA global
+
+📈 EXPORTAÇÃO PARA POWER BI (OBRIGATÓRIA)
+
+Gerar arquivos finais prontos para consumo no Power BI:
+
+Base canônica: 1 linha por pedido
+
+Tabelas agregadas
+
+Rankings ordenados
+
+Nenhuma lógica de SLA no BI
+
+Os arquivos devem estar em data/outputs.
+
+📊 VISUALIZAÇÃO PYTHON (VALIDAÇÃO)
+
+Criar gráficos de barras verticais em Python (Plotly):
+
+vendedores com mais atrasos
+
+zonas com mais falhas
+
+visual limpo e corporativo
+
+Esses gráficos servem apenas para validação técnica.
+
+🧾 GOVERNANÇA E AUDITORIA
+
+Garantir que:
+
+Cada métrica volta ao pedido original
+
+Cada gráfico pode ser explicado
+
+Resultados são reproduzíveis
+
+Pipeline é determinístico
+
+▶️ main.py
+
+O main.py deve orquestrar TODO o pipeline, do início ao fim, sem intervenção manual.
+
+📦 requirements.txt
+
+Incluir, no mínimo:
+
+pandas
+
+numpy
+
+plotly
+
+openpyxl
+
+pyarrow
+
+📘 README.md
+
+Documentar detalhadamente:
+
+objetivo do ATLAS
+
+arquitetura
+
+fluxo de dados
+
+conceito de SLA
+
+integração com Power BI
+
+como executar
+
+🚫 RESTRIÇÕES
+
+Não usar Power BI para cálculo
+
+Não usar DAX para SLA
+
+Não simplificar regras
+
+Não ocultar vendedores ou zonas
+
+Não descartar dados
+
+✅ RESULTADO FINAL ESPERADO
+
+Um projeto Python completo, robusto, auditável, pronto para produção, que implemente integralmente o Flex Velozz | ATLAS, com integração limpa ao Power BI e governança de nível corporativo.
